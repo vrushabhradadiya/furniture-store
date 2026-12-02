@@ -1,8 +1,7 @@
 import { Lamp, Sofa, BedDouble, Armchair, Table } from 'lucide-react'
+export { navLinks } from './nav'
 
-export const img = (id, w = 800) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`
-
-export const navLinks = ['Home', 'Collections', 'Shop', 'Customize', 'Inspiration', 'FAQ']
+export const img = (id, w = 800) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`
 
 export const categories = [
   { name: 'Sofas', count: 64, icon: Sofa, src: img('photo-1555041469-a586c61ea9bc') },
@@ -48,7 +47,7 @@ export const deal = {
 }
 
 // Shop the look: room photo is locked to 16:9 so hotspot x/y (%) stay on the objects.
-export const lookImage = 'https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1600&h=900&q=80'
+export const lookImage = 'https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1600&h=900&q=70'
 export const lookItems = [
   { id: 'look-sideboard', name: 'Rattan Sideboard', price: 38999, x: 42, y: 80 },
   { id: 'look-mirror', name: 'Halo Mirror Shelf', price: 8499, x: 54, y: 22 },

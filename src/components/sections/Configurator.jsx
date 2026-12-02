@@ -1,12 +1,11 @@
-import { Suspense, lazy, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { useState } from 'react'
+import { AnimatePresence, m } from 'framer-motion'
 import { Check, Hand, RotateCw, ShieldCheck, ShoppingCart, Truck } from 'lucide-react'
 import { fabrics, furnitureModels, inr, legFinishes } from '../../data'
 import { SectionHeading } from '../ui/Primitives'
 import { fadeUp, delayed } from '../motion'
 import { isTouch } from '../device'
-
-const Chair3D = lazy(() => import('../Chair3D'))
+import Lazy3D from '../Lazy3D'
 
 function Swatch({ background, active, onClick, label }) {
   return (
@@ -41,40 +40,38 @@ export default function Configurator({ onAdd }) {
 
   return (
     <section id="customize" className="relative overflow-hidden py-16 sm:py-24">
-      <div className="pointer-events-none absolute right-0 top-0 h-[500px] w-[500px] rounded-full bg-teal/20 blur-[140px]" />
+      <div className="pointer-events-none absolute right-0 top-0 h-[500px] w-[500px] [background:radial-gradient(closest-side,rgba(59,143,123,0.22),transparent)]" />
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <SectionHeading center eyebrow="3D Configurator" title="Make it" highlight="truly yours"
           sub="Real velvet, real wood. Choose your piece, fabric and leg finish, and see it live in 3D before you buy." />
 
         <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
           {/* 3D stage */}
-          <motion.div {...fadeUp}
+          <m.div {...fadeUp}
             className="relative h-[380px] overflow-hidden rounded-[2rem] border border-white/10 bg-[radial-gradient(ellipse_at_50%_30%,#2a5446_0%,#14291f_55%,#0F1F16_100%)] sm:h-[480px] lg:h-auto lg:min-h-[560px]">
-            <Suspense fallback={<Loader />}>
-              <Chair3D key={model.id} model={model.id} fabric={fabric.hex} legs={legs.id} autoRotate={spin} float={false} />
-            </Suspense>
-            <div className="absolute left-4 top-4 max-w-[calc(100%-2rem)] truncate rounded-full bg-forest/70 px-3 py-1.5 text-xs backdrop-blur">
+            <Lazy3D when="visible" fallback={<Loader />} model={model.id} fabric={fabric.hex} legs={legs.id} autoRotate={spin} float={false} />
+            <div className="absolute left-4 top-4 max-w-[calc(100%-2rem)] truncate rounded-full bg-forest/70 px-3 py-1.5 text-xs">
               {model.name} · {fabric.name} · {legs.name}
             </div>
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
-              <span className="hidden items-center gap-2 rounded-full bg-forest/70 px-3 py-1.5 text-xs text-cream/70 backdrop-blur min-[400px]:flex">
+              <span className="hidden items-center gap-2 rounded-full bg-forest/70 px-3 py-1.5 text-xs text-cream/70 min-[400px]:flex">
                 <Hand className="h-3.5 w-3.5" /> {isTouch ? 'Tap 360° to spin' : 'Drag to explore'}
               </span>
               <button onClick={() => setSpin(!spin)}
-                className={`ml-auto flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition ${spin ? 'bg-lime text-forest' : 'bg-forest/70 text-cream backdrop-blur hover:bg-lime hover:text-forest'}`}>
+                className={`ml-auto flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition ${spin ? 'bg-lime text-forest' : 'bg-forest/70 text-cream hover:bg-lime hover:text-forest'}`}>
                 <RotateCw className={`h-3.5 w-3.5 ${spin ? 'animate-spin' : ''}`} /> 360° view
               </button>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* options panel */}
-          <motion.div {...delayed(0.1)} className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 backdrop-blur sm:p-8">
+          <m.div {...delayed(0.1)} className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 sm:p-8">
             <p className="text-sm text-cream/50">Verdant Velvet Collection</p>
             <div className="mt-1 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
               <h3 className="text-2xl font-bold sm:text-3xl">{model.name}</h3>
               <AnimatePresence mode="wait">
-                <motion.p key={price} initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -10, opacity: 0 }}
-                  className="text-2xl font-extrabold text-lime min-[360px]:text-3xl">{inr(price)}</motion.p>
+                <m.p key={price} initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -10, opacity: 0 }}
+                  className="text-2xl font-extrabold text-lime min-[360px]:text-3xl">{inr(price)}</m.p>
               </AnimatePresence>
             </div>
             <p className="mt-1 text-xs text-cream/50">or {inr(price / 12)}/mo with 0% EMI</p>
@@ -83,10 +80,10 @@ export default function Configurator({ onAdd }) {
               <div>
                 <p className="mb-3 text-sm font-medium">Piece</p>
                 <div className="grid grid-cols-3 gap-2">
-                  {furnitureModels.map((m) => (
-                    <button key={m.id} onClick={() => setModel(m)}
-                      className={`rounded-2xl border px-2 py-3 text-xs font-semibold transition sm:text-sm ${model.id === m.id ? 'border-lime bg-lime/10 text-lime' : 'border-white/10 hover:border-lime/50'}`}>
-                      {m.name}
+                  {furnitureModels.map((piece) => (
+                    <button key={piece.id} onClick={() => setModel(piece)}
+                      className={`rounded-2xl border px-2 py-3 text-xs font-semibold transition sm:text-sm ${model.id === piece.id ? 'border-lime bg-lime/10 text-lime' : 'border-white/10 hover:border-lime/50'}`}>
+                      {piece.name}
                     </button>
                   ))}
                 </div>
@@ -118,7 +115,7 @@ export default function Configurator({ onAdd }) {
               <span className="flex items-center gap-2"><Truck className="h-4 w-4 text-lime" /> Free delivery over ₹15,000</span>
               <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-lime" /> 5-year warranty</span>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

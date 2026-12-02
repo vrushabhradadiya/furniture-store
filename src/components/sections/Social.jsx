@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { BadgeCheck, ChevronLeft, ChevronRight, Leaf, Minus, Plus, Quote, Send } from 'lucide-react'
 import { SectionHeading, Stars } from '../ui/Primitives'
 import { faqs, navLinks, reviews } from '../../data'
@@ -62,7 +62,7 @@ export function Testimonials() {
             const abs = Math.abs(off)
             const visible = abs <= 2
             return (
-              <motion.div
+              <m.div
                 key={r.name}
                 className="absolute inset-x-0 top-0 mx-auto w-[86%] max-w-[440px] cursor-grab active:cursor-grabbing"
                 style={{ zIndex: 10 - abs, transformStyle: 'preserve-3d', pointerEvents: visible ? 'auto' : 'none' }}
@@ -83,7 +83,7 @@ export function Testimonials() {
                 onClick={() => off !== 0 && go(off)}
               >
                 <ReviewCard r={r} active={off === 0} />
-              </motion.div>
+              </m.div>
             )
           })}
         </div>
@@ -125,7 +125,7 @@ export function FAQ() {
         {faqs.map((f, i) => {
           const isOpen = open === i
           return (
-            <motion.div key={f.q} {...fadeUp}
+            <m.div key={f.q} {...fadeUp}
               className={`overflow-hidden rounded-2xl border transition-colors ${isOpen ? 'border-lime/40 bg-lime/5' : 'border-white/10 hover:border-white/25'}`}>
               <button onClick={() => setOpen(isOpen ? -1 : i)} className="flex w-full items-center justify-between gap-4 p-5 text-left font-semibold">
                 {f.q}
@@ -135,12 +135,12 @@ export function FAQ() {
               </button>
               <AnimatePresence initial={false}>
                 {isOpen && (
-                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
+                  <m.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
                     <p className="px-5 pb-5 text-sm leading-relaxed text-cream/70">{f.a}</p>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
-            </motion.div>
+            </m.div>
           )
         })}
       </div>
@@ -152,8 +152,8 @@ export function Newsletter() {
   const [done, setDone] = useState(false)
   return (
     <section className="mx-auto max-w-7xl px-5 py-16 sm:px-6">
-      <motion.div {...fadeUp} className="relative overflow-hidden rounded-[2.5rem] bg-lime p-6 text-forest min-[400px]:p-8 sm:p-12 md:p-16">
-        <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-teal/50 blur-3xl" />
+      <m.div {...fadeUp} className="relative overflow-hidden rounded-[2.5rem] bg-lime p-6 text-forest min-[400px]:p-8 sm:p-12 md:p-16">
+        <div className="absolute -right-20 -top-20 h-72 w-72 [background:radial-gradient(closest-side,rgba(59,143,123,0.5),transparent)]" />
         <Leaf className="absolute -bottom-10 -left-10 h-56 w-56 rotate-12 text-forest/10" />
         <div className="relative grid items-center gap-8 md:grid-cols-2">
           <div>
@@ -172,7 +172,7 @@ export function Newsletter() {
             </form>
           )}
         </div>
-      </motion.div>
+      </m.div>
     </section>
   )
 }

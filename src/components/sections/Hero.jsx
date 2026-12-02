@@ -1,12 +1,29 @@
-import { Suspense, lazy } from 'react'
-import { motion } from 'framer-motion'
-import { BadgeCheck, Truck } from 'lucide-react'
+import { Armchair, BadgeCheck, Box, Truck } from 'lucide-react'
 import GlowButton from '../ui/GlowButton'
 import { Stars } from '../ui/Primitives'
-import { fadeUp, delayed } from '../motion'
-import { isTouch } from '../device'
+import { isTouch, tapTo3D } from '../device'
+import Lazy3D from '../Lazy3D'
 
-const Chair3D = lazy(() => import('../Chair3D'))
+// Lightweight stand-in for the 3D viewer (no JS libraries, no model download).
+function Poster({ loading, start }) {
+  return (
+    <div className="grid h-full place-items-center">
+      <div className="flex flex-col items-center gap-4 text-center">
+        <span className="grid h-20 w-20 place-items-center rounded-full bg-lime/10 ring-1 ring-lime/30">
+          <Armchair className="h-9 w-9 text-lime" />
+        </span>
+        {!loading ? (
+          <button onClick={start}
+            className="inline-flex items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-forest shadow-[0_0_30px_rgba(167,244,50,0.3)] transition hover:-translate-y-0.5">
+            <Box className="h-4 w-4" /> View in 3D
+          </button>
+        ) : (
+          <p className="text-sm text-cream/55">Loading 3D…</p>
+        )}
+      </div>
+    </div>
+  )
+}
 
 const avatars = ['#A7F432', '#3B8F7B', '#EAF3E7', '#6b8f3a']
 
@@ -14,12 +31,12 @@ export default function Hero() {
   return (
     <section id="home" className="relative overflow-hidden pb-10 pt-[6.25rem] min-[375px]:pt-28 sm:pb-16 sm:pt-36 lg:pt-40">
       {/* glow blobs + grid (sized relative to the screen so they never cause sideways scroll) */}
-      <div className="pointer-events-none absolute -top-32 left-1/2 h-[420px] w-[130vw] max-w-[900px] -translate-x-1/2 rounded-full bg-teal/30 blur-[100px] sm:-top-40 sm:h-[600px] sm:blur-[140px]" />
-      <div className="pointer-events-none absolute bottom-0 right-0 hidden h-80 w-80 rounded-full bg-lime/10 blur-[120px] sm:block" />
+      <div className="pointer-events-none absolute -top-32 left-1/2 h-[420px] w-[130vw] max-w-[900px] -translate-x-1/2 [background:radial-gradient(closest-side,rgba(59,143,123,0.32),transparent)] sm:-top-40 sm:h-[600px]" />
+      <div className="pointer-events-none absolute bottom-0 right-0 hidden h-80 w-80 [background:radial-gradient(closest-side,rgba(167,244,50,0.1),transparent)] sm:block" />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(234,243,231,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(234,243,231,0.04)_1px,transparent_1px)] bg-[size:32px_32px] min-[425px]:bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] sm:bg-[size:64px_64px]" />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-7 px-4 min-[375px]:gap-8 sm:gap-12 sm:px-6 lg:grid-cols-2">
-        <motion.div {...fadeUp} className="text-center lg:text-left">
+        <div className="text-center lg:text-left">
           <span className="inline-flex items-center max-w-full gap-1.5 rounded-full border border-lime/30 bg-lime/10 px-2.5 py-1.5 text-[10px] font-medium text-lime min-[375px]:gap-2 min-[375px]:px-3 min-[375px]:text-[11px] sm:px-4 sm:text-xs">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />
@@ -54,13 +71,12 @@ export default function Hero() {
               <p className="mt-1 text-[11px] text-cream/60 min-[375px]:text-xs"><b className="text-cream">4.9/5</b> from 12,000+ happy homes</p>
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div {...delayed(0.15)} className="relative">
+        <div className="relative">
           <div className="relative h-[clamp(240px,40svh,320px)] rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-transparent min-[425px]:h-[360px] sm:h-[460px] sm:rounded-[2.5rem] lg:h-[580px]">
-            <Suspense fallback={<div className="grid h-full place-items-center text-cream/55">Loading 3D…</div>}>
-              <Chair3D model="lounge" fabricVariant="Peacock" />
-            </Suspense>
+            <Lazy3D when={tapTo3D ? 'tap' : 'interaction'} model="lounge" fabricVariant="Peacock"
+              fallback={({ start, loading }) => <Poster loading={loading} start={start} />} />
             {!isTouch && (
               <p className="absolute right-4 top-4 hidden rounded-full bg-lime/10 px-3 py-1 text-xs text-lime ring-1 ring-lime/30 sm:block">
                 Drag to rotate ↻
@@ -80,18 +96,18 @@ export default function Hero() {
           </div>
 
           {/* tablet/desktop: floating glass badges */}
-          <div className="animate-float absolute -left-4 bottom-8 hidden rounded-2xl border border-white/10 bg-forest/80 px-4 py-3 shadow-xl backdrop-blur sm:block lg:-left-6">
+          <div className="animate-float absolute -left-4 bottom-8 hidden rounded-2xl border border-white/10 bg-forest/80 px-4 py-3 shadow-xl sm:block lg:-left-6">
             <p className="text-xs text-cream/50">Peacock Velvet Lounge Chair</p>
             <p className="flex items-baseline gap-2 font-bold text-lime">₹24,999 <s className="text-xs font-normal text-cream/55">₹29,999</s></p>
           </div>
-          <div className="animate-float absolute -right-4 top-16 hidden items-center gap-3 rounded-2xl border border-white/10 bg-forest/80 px-4 py-3 shadow-xl backdrop-blur [animation-delay:1.5s] sm:flex lg:-right-6">
+          <div className="animate-float absolute -right-4 top-16 hidden items-center gap-3 rounded-2xl border border-white/10 bg-forest/80 px-4 py-3 shadow-xl [animation-delay:1.5s] sm:flex lg:-right-6">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-lime text-forest"><Truck className="h-4 w-4" /></span>
             <div><p className="text-sm font-semibold">Free Delivery</p><p className="text-xs text-cream/50">Over ₹15,000 · 5–7 days</p></div>
           </div>
           <div className="animate-float absolute -bottom-5 right-6 hidden items-center gap-2 rounded-full bg-cream px-4 py-2 text-sm font-semibold text-forest shadow-xl [animation-delay:0.8s] sm:flex">
             <BadgeCheck className="h-4 w-4 text-teal" /> 5-Year Warranty
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

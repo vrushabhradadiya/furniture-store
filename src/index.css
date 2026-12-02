@@ -68,6 +68,10 @@ button, a, input, textarea, select { touch-action: manipulation; }
 button, [role="button"] { -webkit-tap-highlight-color: transparent; }
 
 /* Keep all section content inside the viewport without changing the desktop max width. */
+main section:not(#home) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
 main section > .mx-auto.max-w-7xl,
 main section .mx-auto.max-w-7xl {
   padding-left: var(--page-gutter);

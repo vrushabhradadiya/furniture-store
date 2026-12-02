@@ -1,10 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
-import { animate, motion, useInView } from 'framer-motion'
+import { animate, m, useInView } from 'framer-motion'
 import { Sofa, Star } from 'lucide-react'
 import { fadeUp } from '../motion'
 
+// Builds a responsive srcset for Unsplash URLs (keeps the crop ratio if `h` is present).
+function unsplashSrcSet(src, widths) {
+  if (!src.includes('images.unsplash.com')) return undefined
+  const w0 = Number(src.match(/[?&]w=(\d+)/)?.[1])
+  const h0 = Number(src.match(/[?&]h=(\d+)/)?.[1])
+  if (!w0) return undefined
+  return widths
+    .map((w) => {
+      let u = src.replace(/([?&])w=\d+/, `$1w=${w}`)
+      if (h0) u = u.replace(/([?&])h=\d+/, `$1h=${Math.round((w * h0) / w0)}`)
+      return `${u} ${w}w`
+    })
+    .join(', ')
+}
+
 // Image with a branded fallback if the remote photo fails to load.
-export function SmartImg({ src, alt, Icon = Sofa, className = '' }) {
+// Lazy-loaded, decoded off the main thread, and served at the size actually needed.
+export function SmartImg({ src, alt, Icon = Sofa, className = '', widths = [320, 480, 640, 800], sizes = '(min-width:1280px) 20vw, (min-width:1024px) 25vw, (min-width:768px) 33vw, 100vw' }) {
   const [err, setErr] = useState(false)
   if (err) {
     return (
@@ -13,18 +29,22 @@ export function SmartImg({ src, alt, Icon = Sofa, className = '' }) {
       </div>
     )
   }
-  return <img src={src} alt={alt} loading="lazy" onError={() => setErr(true)} className={`object-cover ${className}`} />
+  const srcSet = unsplashSrcSet(src, widths)
+  return (
+    <img src={src} srcSet={srcSet} sizes={srcSet ? sizes : undefined} alt={alt} loading="lazy" decoding="async"
+      onError={() => setErr(true)} className={`object-cover ${className}`} />
+  )
 }
 
 export function SectionHeading({ eyebrow, title, highlight, sub, center = false }) {
   return (
-    <motion.div {...fadeUp} className={`mb-10 md:mb-14 ${center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}`}>
+    <m.div {...fadeUp} className={`mb-10 md:mb-14 ${center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}`}>
       {eyebrow && <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-lime">{eyebrow}</p>}
       <h2 className="text-[1.7rem] font-bold leading-tight min-[360px]:text-3xl sm:text-4xl md:text-5xl">
         {title} <span className="text-lime">{highlight}</span>
       </h2>
       {sub && <p className="mt-4 text-cream/60">{sub}</p>}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -53,17 +73,20 @@ export function Marquee({ children, reverse = false, speed = 40 }) {
   )
 }
 
-// Number that counts up when scrolled into view.
+// Number that counts up when scrolled into view (updates the DOM directly: no re-renders).
 export function CountUp({ to, suffix = '', decimals = 0 }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true })
-  const [val, setVal] = useState(0)
   useEffect(() => {
     if (!inView) return
-    const c = animate(0, to, { duration: 2, ease: 'easeOut', onUpdate: setVal })
+    const c = animate(0, to, {
+      duration: 2,
+      ease: 'easeOut',
+      onUpdate: (v) => { if (ref.current) ref.current.textContent = v.toFixed(decimals) + suffix },
+    })
     return () => c.stop()
-  }, [inView, to])
-  return <span ref={ref}>{val.toFixed(decimals)}{suffix}</span>
+  }, [inView, to, decimals, suffix])
+  return <span ref={ref}>{(0).toFixed(decimals)}{suffix}</span>
 }
 
 // Countdown to a target timestamp.

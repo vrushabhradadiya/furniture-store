@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { ArrowUpRight, Eye, Heart, Minus, Plus, RefreshCcw, ShieldCheck, ShoppingCart, Truck, X } from 'lucide-react'
 import TiltCard from '../ui/TiltCard'
 import SpotlightCard from '../ui/SpotlightCard'
@@ -26,7 +26,7 @@ const ratings = [
 function PressCard({ p }) {
   return (
     <div className="group relative w-[280px] shrink-0 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/[0.01] p-6 transition duration-500 hover:-translate-y-1.5 hover:border-lime/40 hover:shadow-[0_20px_50px_-20px_rgba(167,244,50,0.35)] sm:w-[320px]">
-      <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-lime/0 blur-2xl transition duration-500 group-hover:bg-lime/20" />
+      <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 opacity-0 [background:radial-gradient(closest-side,rgba(167,244,50,0.22),transparent)] transition-opacity duration-500 group-hover:opacity-100" />
       <p className={`whitespace-nowrap text-cream/80 transition duration-500 group-hover:text-lime ${p.style}`}>{p.name}</p>
       <div className="my-4 h-px w-10 bg-lime/40 transition-all duration-500 group-hover:w-full" />
       <p className="text-sm leading-relaxed text-cream/55 transition group-hover:text-cream/85">“{p.quote}”</p>
@@ -49,7 +49,7 @@ export function BrandMarquee() {
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {ratings.map((r, i) => (
-                <motion.div key={r.label} {...delayed(i * 0.08)}
+                <m.div key={r.label} {...delayed(i * 0.08)}
                   className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-forest/70 px-4 py-3 transition hover:-translate-y-1 hover:border-lime/40">
                   <span className={`h-9 w-9 shrink-0 rounded-full ring-4 ring-white/5 ${r.dot}`} />
                   <div>
@@ -58,7 +58,7 @@ export function BrandMarquee() {
                     </p>
                     <p className="mt-1 text-[11px] text-cream/50">{r.label} · {r.sub}</p>
                   </div>
-                </motion.div>
+                </m.div>
               ))}
             </div>
           </div>
@@ -98,14 +98,14 @@ export function Categories({ onPick }) {
 
       <div className="grid auto-rows-[220px] grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:auto-rows-[240px] lg:grid-cols-4">
         {categories.map((c, i) => (
-          <motion.a key={c.name} href="#shop" onClick={() => onPick(c.name)} {...delayed(i * 0.06)} className={`block ${bentoSpan[i]}`}>
+          <m.a key={c.name} href="#shop" onClick={() => onPick(c.name)} {...delayed(i * 0.06)} className={`block ${bentoSpan[i]}`}>
             <TiltCard intensity={7} className="group overflow-hidden border border-white/10">
-              <SmartImg src={c.src} alt={c.name} Icon={c.icon}
+              <SmartImg src={c.src} alt={c.name} Icon={c.icon} widths={[400, 640, 800]} sizes="(min-width:1024px) 40vw, (min-width:640px) 50vw, 100vw"
                 className="absolute inset-0 h-full w-full transition-transform duration-[1200ms] ease-out group-hover:scale-110" />
               <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/30 to-transparent transition-opacity duration-500 group-hover:from-forest/95" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 sm:p-6">
                 <div>
-                  <span className="mb-2 inline-grid h-10 w-10 place-items-center rounded-xl bg-lime/15 text-lime ring-1 ring-lime/30 backdrop-blur transition group-hover:bg-lime group-hover:text-forest">
+                  <span className="mb-2 inline-grid h-10 w-10 place-items-center rounded-xl bg-lime/15 text-lime ring-1 ring-lime/30 transition group-hover:bg-lime group-hover:text-forest">
                     <c.icon className="h-5 w-5" />
                   </span>
                   <h3 className={`font-bold ${i === 0 ? 'text-3xl sm:text-4xl' : 'text-xl'}`}>{c.name}</h3>
@@ -119,7 +119,7 @@ export function Categories({ onPick }) {
                 </span>
               </div>
             </TiltCard>
-          </motion.a>
+          </m.a>
         ))}
       </div>
     </section>
@@ -142,7 +142,7 @@ export function Products({ onAdd, category: tab, onCategory: setTab }) {
 
   return (
     <section id="shop" className="relative py-16 sm:py-24">
-      <div className="pointer-events-none absolute left-0 top-1/3 h-96 w-96 rounded-full bg-lime/10 blur-[120px]" />
+      <div className="pointer-events-none absolute left-0 top-1/3 h-96 w-96 [background:radial-gradient(closest-side,rgba(167,244,50,0.1),transparent)]" />
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <SectionHeading eyebrow="Bestsellers" title="Loved by thousands," highlight="picked for you"
           sub="Top-rated pieces our customers can't stop talking about." />
@@ -152,28 +152,28 @@ export function Products({ onAdd, category: tab, onCategory: setTab }) {
           {tabs.map((t) => (
             <button key={t} onClick={() => setTab(t)}
               className={`relative shrink-0 rounded-full px-5 py-2.5 text-sm font-medium transition ${tab === t ? 'text-forest' : 'text-cream/70 hover:text-lime'}`}>
-              {tab === t && <motion.span layoutId="tab-pill" className="absolute inset-0 rounded-full bg-lime" transition={{ type: 'spring', bounce: 0.25, duration: 0.5 }} />}
+              {tab === t && <m.span layoutId="tab-pill" className="absolute inset-0 rounded-full bg-lime" transition={{ type: 'spring', bounce: 0.25, duration: 0.5 }} />}
               <span className="relative">{t}</span>
             </button>
           ))}
         </div>
 
-        <motion.div layout className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" style={""}>
+        <m.div layout className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           <AnimatePresence mode="popLayout">
             {list.map((p) => (
-              <motion.div key={p.id} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
+              <m.div key={p.id} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.35 }}>
                 <SpotlightCard className="group h-full p-3 transition-all duration-500 hover:-translate-y-2 hover:border-lime/40 hover:shadow-[0_20px_60px_-15px_rgba(167,244,50,0.3)]">
                   <div className="relative overflow-hidden rounded-2xl">
-                    <SmartImg src={p.src} alt={p.name} className="aspect-[4/5] w-full transition duration-700 group-hover:scale-110" />
-                    <span className="absolute left-3 top-3 rounded-full bg-forest/80 px-3 py-1 text-xs font-semibold text-lime backdrop-blur">{p.tag}</span>
+                    <SmartImg src={p.src} alt={p.name} widths={[320, 480, 640]} className="aspect-[4/5] w-full transition duration-700 group-hover:scale-110" />
+                    <span className="absolute left-3 top-3 rounded-full bg-forest/80 px-3 py-1 text-xs font-semibold text-lime">{p.tag}</span>
                     <div className="absolute right-3 top-3 flex flex-col gap-2">
                       <button onClick={() => toggleLike(p.id)} aria-label="Add to wishlist"
-                        className="grid h-10 w-10 place-items-center rounded-full bg-forest/70 backdrop-blur transition hover:scale-110 sm:h-9 sm:w-9">
+                        className="grid h-10 w-10 place-items-center rounded-full bg-forest/70 transition hover:scale-110 sm:h-9 sm:w-9">
                         <Heart className={`h-4 w-4 transition ${liked.has(p.id) ? 'fill-lime text-lime' : ''}`} />
                       </button>
                       <button aria-label="Quick view" onClick={() => setQuick(p)}
-                        className="grid h-10 w-10 place-items-center rounded-full bg-forest/70 backdrop-blur transition duration-300 hover:scale-110 focus-visible:translate-x-0 sm:h-9 sm:w-9 hover-device:translate-x-12 hover-device:group-hover:translate-x-0">
+                        className="grid h-10 w-10 place-items-center rounded-full bg-forest/70 transition duration-300 hover:scale-110 focus-visible:translate-x-0 sm:h-9 sm:w-9 hover-device:translate-x-12 hover-device:group-hover:translate-x-0">
                         <Eye className="h-4 w-4" />
                       </button>
                     </div>
@@ -194,10 +194,10 @@ export function Products({ onAdd, category: tab, onCategory: setTab }) {
                     </p>
                   </div>
                 </SpotlightCard>
-              </motion.div>
+              </m.div>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </m.div>
       </div>
       <QuickView product={quick} onClose={() => setQuick(null)} onAdd={onAdd}
         liked={quick ? liked.has(quick.id) : false} onLike={() => quick && toggleLike(quick.id)} />
@@ -224,19 +224,19 @@ function QuickView({ product: p, onClose, onAdd, liked, onLike }) {
   return (
     <AnimatePresence>
       {p && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}
+        <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}
           className="fixed inset-0 z-50 grid place-items-center overflow-y-auto overscroll-contain bg-black/70 p-4 backdrop-blur-sm">
-          <motion.div role="dialog" aria-modal="true" aria-label={p.name} onClick={(e) => e.stopPropagation()}
+          <m.div role="dialog" aria-modal="true" aria-label={p.name} onClick={(e) => e.stopPropagation()}
             initial={{ opacity: 0, y: 30, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: 0.96 }}
             transition={{ type: 'spring', damping: 26, stiffness: 300 }}
             className="relative grid w-full max-w-4xl overflow-hidden rounded-[2rem] border border-white/10 bg-forest shadow-2xl md:grid-cols-2">
             <button onClick={onClose} aria-label="Close"
-              className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-forest/80 backdrop-blur transition hover:rotate-90 hover:bg-lime hover:text-forest">
+              className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-forest/80 transition hover:rotate-90 hover:bg-lime hover:text-forest">
               <X className="h-5 w-5" />
             </button>
             <div className="relative overflow-hidden">
               <SmartImg src={p.src} alt={p.name} className="aspect-[4/3] h-full w-full sm:aspect-square md:aspect-auto" />
-              <span className="absolute left-4 top-4 rounded-full bg-forest/80 px-3 py-1 text-xs font-semibold text-lime backdrop-blur">{p.tag}</span>
+              <span className="absolute left-4 top-4 rounded-full bg-forest/80 px-3 py-1 text-xs font-semibold text-lime">{p.tag}</span>
             </div>
             <div className="flex flex-col p-6 sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-lime">{p.cat}</p>
@@ -274,8 +274,8 @@ function QuickView({ product: p, onClose, onAdd, liked, onLike }) {
                 </button>
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   )

@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { m, useMotionValue, useSpring, useTransform } from 'framer-motion'
 
 // 21st.dev-style 3D tilt card: rotates toward the cursor with a moving glare.
 export default function TiltCard({ children, className = '', intensity = 14 }) {
@@ -18,15 +18,15 @@ export default function TiltCard({ children, className = '', intensity = 14 }) {
 
   return (
     <div style={{ perspective: 1000 }} className="h-full">
-      <motion.div
+      <m.div
         onPointerMove={(e) => e.pointerType === 'mouse' && onMove(e)}
         onPointerLeave={onLeave}
         style={{ rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' }}
         className={`relative h-full rounded-3xl ${className}`}
       >
         {children}
-        <motion.div style={{ background: glare }} className="pointer-events-none absolute inset-0 rounded-3xl" />
-      </motion.div>
+        <m.div style={{ background: glare }} className="pointer-events-none absolute inset-0 rounded-3xl" />
+      </m.div>
     </div>
   )
 }

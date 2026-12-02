@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, LazyMotion, m } from 'framer-motion'
 import { CheckCircle2, Minus, Plus, ShoppingBag, Trash2, Truck, X } from 'lucide-react'
 import { SmartImg } from '../ui/Primitives'
 import { FREE_DELIVERY_OVER as FREE_SHIPPING, inr } from '../../data'
+
+const loadFeatures = () => import('../features').then((mod) => mod.default)
 
 export function CartDrawer({ open, onClose, items, onQty, onRemove }) {
   const total = items.reduce((s, i) => s + i.price * i.qty, 0)
@@ -23,12 +25,13 @@ export function CartDrawer({ open, onClose, items, onQty, onRemove }) {
   }, [open, onClose])
 
   return (
-    <AnimatePresence>
+    <LazyMotion features={loadFeatures}>
+      <AnimatePresence>
       {open && (
         <>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={onClose} className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
-          <motion.aside initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', damping: 28, stiffness: 260 }}
+          <m.aside initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', damping: 28, stiffness: 260 }}
             className="fixed right-0 top-0 z-50 flex h-dvh w-full max-w-md flex-col border-l border-white/10 bg-forest">
             <div className="flex items-center justify-between border-b border-white/10 p-5">
               <h3 className="flex items-center gap-2 text-lg font-bold"><ShoppingBag className="h-5 w-5 text-lime" /> Your cart</h3>
@@ -41,7 +44,7 @@ export function CartDrawer({ open, onClose, items, onQty, onRemove }) {
                 {left > 0 ? <>Add <b className="text-lime">{inr(left)}</b> more for free delivery</> : <b className="text-lime">You unlocked free delivery! 🎉</b>}
               </p>
               <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-                <motion.div animate={{ width: `${Math.min(100, (total / FREE_SHIPPING) * 100)}%` }} className="h-full rounded-full bg-lime" />
+                <m.div animate={{ width: `${Math.min(100, (total / FREE_SHIPPING) * 100)}%` }} className="h-full rounded-full bg-lime" />
               </div>
             </div>
 
@@ -52,9 +55,9 @@ export function CartDrawer({ open, onClose, items, onQty, onRemove }) {
                 </div>
               )}
               {items.map((it) => (
-                <motion.div layout key={it.id} className="flex gap-3 rounded-2xl border border-white/10 p-3">
+                <m.div layout key={it.id} className="flex gap-3 rounded-2xl border border-white/10 p-3">
                   {it.src
-                    ? <SmartImg src={it.src} alt={it.name} className="h-20 w-20 shrink-0 rounded-xl" />
+                    ? <SmartImg src={it.src} alt={it.name} widths={[160, 240]} sizes="80px" className="h-20 w-20 shrink-0 rounded-xl" />
                     : <span className="h-20 w-20 shrink-0 rounded-xl ring-1 ring-white/10" style={{ background: it.swatch }} />}
                   <div className="flex min-w-0 flex-1 flex-col">
                     <p className="truncate font-semibold">{it.name}</p>
@@ -69,7 +72,7 @@ export function CartDrawer({ open, onClose, items, onQty, onRemove }) {
                       <button onClick={() => onRemove(it.id)} aria-label="Remove" className="grid h-10 w-10 place-items-center rounded-full text-cream/55 hover:text-red-400"><Trash2 className="h-4 w-4" /></button>
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
@@ -81,23 +84,26 @@ export function CartDrawer({ open, onClose, items, onQty, onRemove }) {
               </button>
               <p className="mt-3 text-center text-xs text-cream/55">{demo ? 'Demo store: checkout isn’t connected to a payment gateway yet.' : '30-day returns · 0% EMI available'}</p>
             </div>
-          </motion.aside>
+          </m.aside>
         </>
       )}
-    </AnimatePresence>
+      </AnimatePresence>
+    </LazyMotion>
   )
 }
 
 export function Toast({ item }) {
   return (
-    <AnimatePresence>
+    <LazyMotion features={loadFeatures}>
+      <AnimatePresence>
       {item && (
-        <motion.div key={item.key} initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }}
-          className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 z-50 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-full border border-lime/30 bg-forest/95 px-5 py-3 shadow-2xl backdrop-blur">
+        <m.div key={item.key} initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }}
+          className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 z-50 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-full border border-lime/30 bg-forest/95 px-5 py-3 shadow-2xl">
           <CheckCircle2 className="h-5 w-5 shrink-0 text-lime" />
           <p className="min-w-0 truncate text-sm"><b>{item.name}</b> added to cart</p>
-        </motion.div>
+        </m.div>
       )}
-    </AnimatePresence>
+      </AnimatePresence>
+    </LazyMotion>
   )
 }

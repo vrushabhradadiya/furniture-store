@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { CreditCard, MousePointerClick, Palette, Plus, RefreshCcw, ShieldCheck, ShoppingCart, Truck, Zap } from 'lucide-react'
 import TiltCard from '../ui/TiltCard'
 import GlowButton from '../ui/GlowButton'
@@ -21,8 +21,8 @@ export function DealOfWeek({ onAdd }) {
   return (
     <section id="deal" className="mx-auto max-w-7xl px-5 py-16 sm:py-24 sm:px-6">
       <div className="relative grid items-center gap-10 overflow-hidden rounded-[2.5rem] border border-teal/40 bg-gradient-to-br from-teal/30 via-forest to-forest p-5 min-[400px]:p-6 sm:p-10 lg:grid-cols-2 lg:p-14">
-        <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-lime/20 blur-3xl" />
-        <motion.div {...fadeUp} className="relative">
+        <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 [background:radial-gradient(closest-side,rgba(167,244,50,0.2),transparent)]" />
+        <m.div {...fadeUp} className="relative">
           <span className="inline-flex items-center gap-2 rounded-full bg-lime px-3 py-1 text-xs font-bold text-forest"><Zap className="h-3.5 w-3.5" /> Deal of the week</span>
           <h2 className="mt-5 text-[1.75rem] font-extrabold min-[360px]:text-3xl sm:text-5xl">{deal.name}</h2>
           <p className="mt-3 max-w-md text-cream/60">{deal.desc} Our most-loved sofa at its lowest price ever.</p>
@@ -34,7 +34,7 @@ export function DealOfWeek({ onAdd }) {
 
           <div className="mt-8 grid max-w-sm grid-cols-4 gap-2 sm:gap-3">
             {Object.entries(t).map(([k, v]) => (
-              <div key={k} className="rounded-2xl border border-white/10 bg-forest/70 py-3 text-center backdrop-blur">
+              <div key={k} className="rounded-2xl border border-white/10 bg-forest/70 py-3 text-center">
                 <p className="text-2xl font-bold tabular-nums sm:text-3xl">{String(v).padStart(2, '0')}</p>
                 <p className="text-[9px] uppercase tracking-normal text-cream/50 min-[360px]:text-[10px] min-[360px]:tracking-wider">{k}</p>
               </div>
@@ -42,16 +42,16 @@ export function DealOfWeek({ onAdd }) {
           </div>
 
           <GlowButton className="mt-8" onClick={() => onAdd(deal)}>Grab the deal</GlowButton>
-        </motion.div>
+        </m.div>
 
-        <motion.div {...delayed(0.15)} className="relative h-72 sm:h-96 lg:h-[460px]">
+        <m.div {...delayed(0.15)} className="relative h-72 sm:h-96 lg:h-[460px]">
           <TiltCard intensity={10} className="overflow-hidden border border-white/10">
-            <SmartImg src={deal.src} alt={deal.name} className="absolute inset-0 h-full w-full" />
+            <SmartImg src={deal.src} alt={deal.name} widths={[480, 800, 1200]} sizes="(min-width:1024px) 50vw, 100vw" className="absolute inset-0 h-full w-full" />
           </TiltCard>
           <div className="absolute -right-2 -top-4 grid h-24 w-24 rotate-12 place-items-center rounded-full bg-lime text-center text-forest shadow-2xl sm:h-28 sm:w-28">
             <p className="text-2xl font-black leading-none">-{dealSave}%<span className="block text-[10px] font-bold uppercase">this week</span></p>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )
@@ -83,10 +83,10 @@ export function ShopTheLook({ onAdd }) {
 
       <div className="grid gap-6 lg:grid-cols-[1.7fr_1fr]">
         {/* room photo, locked to 16:9 so hotspot positions stay on the objects */}
-        <motion.div {...fadeUp} className="relative aspect-video rounded-[2rem]">
+        <m.div {...fadeUp} className="relative aspect-video rounded-[2rem]">
           {/* clipping lives on the photo only, so hotspot popovers can never be cut off */}
           <div onClick={() => setActive(null)} className="absolute inset-0 overflow-hidden rounded-[2rem] border border-white/10">
-            <SmartImg src={lookImage} alt="Styled living room" className="absolute inset-0 h-full w-full" />
+            <SmartImg src={lookImage} alt="Styled living room" widths={[640, 960, 1280, 1600]} sizes="(min-width:1024px) 65vw, 100vw" className="absolute inset-0 h-full w-full" />
           </div>
           {lookItems.map((h, i) => {
             const up = h.y > 55
@@ -103,8 +103,8 @@ export function ShopTheLook({ onAdd }) {
                 </button>
                 <AnimatePresence>
                   {active === i && (
-                    <motion.div initial={{ opacity: 0, y: up ? -8 : 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: up ? -8 : 8 }}
-                      className={`absolute ${up ? 'bottom-6' : 'top-6'} ${side} flex w-48 gap-3 rounded-2xl sm:w-56 border border-white/10 bg-forest/95 p-3 shadow-2xl backdrop-blur`}>
+                    <m.div initial={{ opacity: 0, y: up ? -8 : 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: up ? -8 : 8 }}
+                      className={`absolute ${up ? 'bottom-6' : 'top-6'} ${side} flex w-48 gap-3 rounded-2xl sm:w-56 border border-white/10 bg-forest/95 p-3 shadow-2xl`}>
                       <LookThumb item={h} className="h-14 w-14" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold">{h.name}</p>
@@ -113,16 +113,16 @@ export function ShopTheLook({ onAdd }) {
                           <ShoppingCart className="h-3 w-3" /> Add to cart
                         </button>
                       </div>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>
             )
           })}
-        </motion.div>
+        </m.div>
 
         {/* item list + bundle */}
-        <motion.div {...delayed(0.1)} className="flex flex-col rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+        <m.div {...delayed(0.1)} className="flex flex-col rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
           <p className="mb-4 text-sm font-semibold text-cream/60">In this room · {lookItems.length} pieces</p>
           <ul className="space-y-2">
             {lookItems.map((h, i) => (
@@ -150,7 +150,7 @@ export function ShopTheLook({ onAdd }) {
               <ShoppingCart className="h-4 w-4" /> Add the entire look
             </button>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )
@@ -169,7 +169,7 @@ export function HowItWorks() {
       <div className="relative grid gap-6 md:grid-cols-3">
         <div className="pointer-events-none absolute left-[16%] right-[16%] top-14 hidden h-px border-t border-dashed border-lime/30 md:block" />
         {steps.map(({ icon: Icon, title, text }, i) => (
-          <motion.div key={title} {...delayed(i * 0.12)}>
+          <m.div key={title} {...delayed(i * 0.12)}>
             <TiltCard intensity={10} className="group border border-white/10 bg-white/[0.03] p-8 text-center transition-colors hover:border-lime/40">
               <span className="relative mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-forest text-lime ring-1 ring-lime/30 transition duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-lime group-hover:text-forest">
                 <Icon className="h-6 w-6" />
@@ -178,7 +178,7 @@ export function HowItWorks() {
               <h3 className="mt-6 text-xl font-bold">{title}</h3>
               <p className="mt-2 text-sm text-cream/60">{text}</p>
             </TiltCard>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </section>
@@ -221,7 +221,7 @@ export function Guarantees() {
     <section className="mx-auto max-w-7xl px-5 py-16 sm:py-24 sm:px-6">
       <div className="grid gap-6 rounded-[2.5rem] bg-cream p-6 text-forest sm:grid-cols-2 sm:p-10 lg:grid-cols-4">
         {guarantees.map(({ icon: Icon, title, text }, i) => (
-          <motion.div key={title} {...delayed(i * 0.08)}
+          <m.div key={title} {...delayed(i * 0.08)}
             className="group flex gap-4 rounded-2xl p-3 transition hover:bg-forest hover:text-cream">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-forest text-lime transition group-hover:bg-lime group-hover:text-forest">
               <Icon className="h-5 w-5" />
@@ -230,7 +230,7 @@ export function Guarantees() {
               <h3 className="font-bold">{title}</h3>
               <p className="text-sm opacity-70">{text}</p>
             </div>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </section>

@@ -34,8 +34,8 @@ function Model({ model = 'lounge', fabric = null, fabricVariant = null, legs = '
     const originals = new Map()
     scene.traverse((o) => {
       if (!o.isMesh) return
-      o.castShadow = true
-      o.receiveShadow = true
+      o.castShadow = !isTouch
+      o.receiveShadow = !isTouch
       o.material = o.material.clone()
       originals.set(o.material, o.material.clone())
     })
@@ -154,19 +154,19 @@ export default function Chair3D({
 
   return (
     <div ref={wrap} className="h-full w-full">
-    <Canvas frameloop={active ? 'always' : 'never'} shadows camera={{ position: [0, 0.6, 4.4], fov: 38 }} dpr={isTouch ? [1, 1.5] : [1, 2]}
-      gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
+    <Canvas frameloop={active ? 'always' : 'never'} shadows={!isTouch} camera={{ position: [0, 0.6, 4.4], fov: 38 }} dpr={isTouch ? [1, 1.25] : [1, 1.75]}
+      gl={{ antialias: !isTouch, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
       style={{ touchAction: allowRotate ? 'none' : 'pan-y' }}>
       <Responsive />
       <ambientLight intensity={0.25} />
-      <spotLight position={[4, 6, 4]} angle={0.35} penumbra={1} intensity={90} castShadow
-        shadow-mapSize={isTouch ? [1024, 1024] : [2048, 2048]} shadow-bias={-0.0001} color="#fff4e0" />
+      <spotLight position={[4, 6, 4]} angle={0.35} penumbra={1} intensity={90} castShadow={!isTouch}
+        shadow-mapSize={[1024, 1024]} shadow-bias={-0.0001} color="#fff4e0" />
       <pointLight position={[-4, 1.5, -2]} intensity={18} color="#A7F432" />
 
       <Suspense fallback={null}>
         {float ? <Float speed={1.2} rotationIntensity={0.05} floatIntensity={0.25}>{content}</Float> : content}
         {/* soft photo-studio reflections */}
-        <Environment resolution={isTouch ? 256 : 512}>
+        <Environment resolution={isTouch ? 128 : 256}>
           <Lightformer intensity={2.2} position={[0, 4, -2]} scale={[10, 3, 1]} />
           <Lightformer intensity={1.2} position={[-5, 1, 1]} rotation-y={Math.PI / 2} scale={[8, 2, 1]} />
           <Lightformer intensity={1.2} position={[5, 1, 1]} rotation-y={-Math.PI / 2} scale={[8, 2, 1]} />
@@ -174,7 +174,7 @@ export default function Chair3D({
         </Environment>
       </Suspense>
 
-      <ContactShadows position={[0, -1.12, 0]} opacity={0.7} scale={7} blur={2.2} far={2.5} resolution={isTouch ? 512 : 1024} color="#000" />
+      <ContactShadows position={[0, -1.12, 0]} frames={1} opacity={0.7} scale={7} blur={2.2} far={2.5} resolution={isTouch ? 256 : 512} color="#000" />
       <OrbitControls enabled={allowRotate} enableZoom={false} enablePan={false} autoRotate={autoRotate}
         autoRotateSpeed={1.2} minPolarAngle={Math.PI / 3.2} maxPolarAngle={Math.PI / 2.05} target={[0, -0.2, 0]} />
     </Canvas>
