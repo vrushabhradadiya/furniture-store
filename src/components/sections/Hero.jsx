@@ -74,7 +74,7 @@ export default function Hero() {
         </div>
 
         <div className="relative">
-          <div className="relative h-[clamp(240px,40svh,320px)] cursor-grab active:cursor-grabbing rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-transparent min-[425px]:h-[360px] sm:h-[460px] sm:rounded-[2.5rem] lg:h-[580px]">
+          <div className="relative h-[clamp(240px,40svh,320px)] rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-transparent min-[425px]:h-[360px] sm:h-[460px] sm:rounded-[2.5rem] lg:h-[580px]">
             <Lazy3D when={tapTo3D ? 'tap' : 'interaction'} model="lounge" fabricVariant="Peacock"
               fallback={({ start, loading }) => <Poster loading={loading} start={start} />} />
             {!isTouch && (
